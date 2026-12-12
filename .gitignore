@@ -45,3 +45,7 @@ data/
 # Python bytecode (services/kokoro)
 __pycache__/
 *.pyc
+
+# Local AI-tool files
+CLAUDE.md
+.claude/
