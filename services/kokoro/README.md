@@ -42,10 +42,10 @@ curl -s http://localhost:8000/healthz | jq
 curl -s http://localhost:8000/voices  | jq
 ```
 
-The first `/tts` call after container start triggers the lazy model
-load (~1-3s on CPU). Subsequent calls reuse the loaded session.
-`/healthz` will return `{ ok: true, model_loaded: false }` until the
-first synth completes — that's intentional and what k8s probes use.
+The model loads in the background when the container starts. Until it is
+ready, `/healthz` answers 503 with `{ ok: false, model_loaded: false }`,
+so the Kubernetes probes and the web app's circuit breaker treat the pod
+as down.
 
 ## Configuration
 
@@ -68,8 +68,9 @@ services/kokoro/
 
 ## Operational notes
 
-- Single replica is the deploy target. The model is held in process
-  memory; restart the pod to free it.
+- The manifest runs two replicas, so one stays up during a rolling
+  update. Each holds the model in process memory; restart the pod to
+  free it.
 - The web app's `/api/tts` proxy is the only intended caller and owns
   the on-disk Opus cache. This service emits `Cache-Control: no-store`
   and never writes audio to disk.
