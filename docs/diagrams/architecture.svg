@@ -1656,7 +1656,7 @@
   </g>
 </svg>
 <text x="564" y="239" font-size="16" font-weight="700" fill="#2456c0" text-anchor="start">Namespace tts</text>
-<text x="564" y="259" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">non-root, read-only file system, no API token</text>
+<text x="564" y="259" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">non-root, read-only file system, no API token. The web pod uses the host network</text>
 <rect x="740" y="548" width="446" height="126" rx="6" fill="#ffffff" stroke="#326ce5" stroke-width="2" stroke-dasharray="6 4">
 </rect>
 <svg x="750" y="556" width="26" height="26" viewBox="0 0 18.035334 17.500378" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:svg="http://www.w3.org/2000/svg" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" fill="#000">

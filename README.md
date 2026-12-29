@@ -4,7 +4,7 @@ A self-hosted PDF reader that reads books aloud and remembers where you stopped.
 
 [![CI](https://github.com/JadenRazo/tts-raizhost/actions/workflows/ci.yml/badge.svg)](https://github.com/JadenRazo/tts-raizhost/actions/workflows/ci.yml)
 
-[![One Linux server runs Caddy, a one-node k3s cluster and PostgreSQL. The web pod asks a private GPU computer first and uses two CPU pods when the GPU is away](https://cdn.jsdelivr.net/gh/JadenRazo/tts-raizhost@4d2b279d0d1f74e5996a54c0eb9ef4e921f6e57d/docs/diagrams/architecture.png)](docs/diagrams/architecture.svg)
+[![One Linux server runs Caddy, a one-node k3s cluster and PostgreSQL. The web pod asks a private GPU computer first and uses two CPU pods when the GPU is away](https://cdn.jsdelivr.net/gh/JadenRazo/tts-raizhost@6b9710e6ccffbff5113f13833f17ec6ad727a0d4/docs/diagrams/architecture.png)](docs/diagrams/architecture.svg)
 
 > **What this repository shows:** the application, both speech services, Kubernetes manifests, alerts, a dashboard, tests and runbooks. It holds no credentials, no DNS or front-door configuration and no uptime history. The site is access-controlled, and its existence is not offered as proof of availability or scale.
 
@@ -33,7 +33,7 @@ The layout is for one server. Books, cached audio and model files are on the nod
 
 ## What happens when you press play
 
-[![A sentence is looked up in the cache, then made by the GPU backend, or by the CPU backend when the GPU cannot be reached. A separate probe opens and closes the circuit breaker](https://cdn.jsdelivr.net/gh/JadenRazo/tts-raizhost@4d2b279d0d1f74e5996a54c0eb9ef4e921f6e57d/docs/diagrams/request-path.png)](docs/diagrams/request-path.svg)
+[![A sentence is looked up in the cache, then made by the GPU backend, or by the CPU backend when the GPU cannot be reached. A separate probe opens and closes the circuit breaker](https://cdn.jsdelivr.net/gh/JadenRazo/tts-raizhost@6b9710e6ccffbff5113f13833f17ec6ad727a0d4/docs/diagrams/request-path.png)](docs/diagrams/request-path.svg)
 
 1. The app checks that you are signed in and may read this book.
 2. If the sentence is in the audio cache, it plays at once.
