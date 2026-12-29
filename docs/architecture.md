@@ -1,5 +1,7 @@
 # Architecture and trust boundaries
 
+[![One Linux server runs Caddy, a one-node k3s cluster and PostgreSQL. The web pod asks a private GPU computer first and uses two CPU pods when the GPU is away](diagrams/architecture.png)](diagrams/architecture.svg)
+
 ## Request path
 
 The browser reaches an access-controlled front door, which forwards application requests to `tts-web`. The web process authenticates the session, reads metadata from PostgreSQL, and serves uploaded PDFs or audio only through user-scoped routes.
@@ -10,7 +12,7 @@ For a cache miss, the web process selects a synthesis backend:
 2. A periodic probe calls `/healthz` and requires the first response byte from `/tts`.
 3. Three consecutive primary-probe failures select the CPU fallback.
 4. One successful primary probe selects the preferred backend again.
-5. A failed user request is retried against the fallback but does not, by itself, change global state.
+5. If the preferred backend cannot be reached or times out, the same user request is tried once on the fallback. An error or "busy" answer from a backend is returned to the reader as 502 or 503 and is not tried again. A single request never changes the selected backend.
 
 This state is process-local. Scaling the web deployment above one replica would require shared state or acceptance that replicas can temporarily disagree.
 
